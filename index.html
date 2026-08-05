@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeBuilder Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4cc9f0;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4bb543;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f7ff;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: var(--shadow);
+            padding: 0.8rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==');
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-hero {
+            background-color: white;
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 5rem 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            color: var(--primary-color);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .feature-text {
+            color: #6c757d;
+        }
+
+        /* Auth Pages */
+        .auth-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 3rem 0;
+        }
+
+        .auth-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .auth-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .auth-body {
+            padding: 2rem;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
+        }
+
+        .btn-auth {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .btn-auth:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+       
+
+        .auth-link {
+            color: var(--primary-color);
+            font-weight: 500;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .auth-link:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        /* Resume Builder Page */
+        .resume-builder-container {
+            padding: 2rem 0;
+        }
+
+        .form-tabs .nav-link {
+            color: #6c757d;
+            font-weight: 500;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px 8px 0 0;
+            transition: var(--transition);
+        }
+
+        .form-tabs .nav-link.active {
+            color: var(--primary-color);
+            background-color: transparent;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .form-tabs .nav-link:hover:not(.active) {
+            color: var(--primary-color);
+            background-color: rgba(67, 97, 238, 0.1);
+        }
+
+        .form-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-card-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px 12px 0 0 !important;
+        }
+
+        .form-card-body {
+            padding: 1.5rem;
+        }
+
+        .action-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+            margin-bottom: 0.5rem;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn i {
+            margin-right: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d, #495057);
+            border: none;
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #17a2b8, #138496);
+            border: none;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ffc107, #fd7e14);
+            border: none;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border: none;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            border: none;
+        }
+
+        /* Resume Preview */
+        .resume-preview-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            height: 100%;
+        }
+
+        .resume-preview-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px 12px 0 0 !important;
+        }
+
+        .resume-template {
+            background-color: white;
+            padding: 2rem;
+            min-height: 800px;
+            border-radius: 0 0 12px 12px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .resume-header {
+            text-align: center;
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .resume-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .resume-header h2 {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .contact-info i {
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .resume-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .section-title::after {
+            display: none;
+        }
+
+        .education-item, .experience-item, .project-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .education-item h3, .experience-item h3, .project-item h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--dark-color);
+        }
+
+        .education-item p, .experience-item p, .project-item p {
+            margin-bottom: 0.25rem;
+            color: #6c757d;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill-item {
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .skill-name {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .skill-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 5px;
+        }
+
+        /* Modal Styles */
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-bottom: none;
+        }
+
+        .modal-title {
+            font-weight: 600;
+        }
+
+        .modal-footer {
+            border-top: none;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.25rem;
+            }
+            
+            .resume-header h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+        }
+
+        /* Animations */
+        .animate-pop {
+            animation: popIn 0.5s ease-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Utility Classes */
+        .rounded-lg {
+            border-radius: 12px;
+        }
+
+        .shadow-sm {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Home Page -->
+    <div id="homePage">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <i class="fas fa-file-alt me-2"></i>ResumeBuilder Pro
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#">
+                                <i class="fas fa-home me-1"></i> Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="loginLink">
+                                <i class="fas fa-sign-in-alt me-1"></i> Login
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="registerLink">
+                                <i class="fas fa-user-plus me-1"></i> Register
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <header class="hero-section">
+            <div class="container text-center py-5 animate__animated animate__fadeIn">
+                <h1 class="hero-title">Create Your Professional Resume</h1>
+                <p class="hero-subtitle">Build a stunning resume in minutes and land your dream job</p>
+                <a href="#" class="btn btn-hero" id="getStartedBtn">
+                    <i class="fas fa-rocket me-2"></i> Get Started
+                </a>
+            </div>
+        </header>
+
+        <section class="features-section">
+            <div class="container">
+                <h2 class="section-title animate__animated animate__fadeIn">Why Choose ResumeBuilder Pro?</h2>
+                <div class="row g-4">
+                    <div class="col-md-4 animate__animated animate__fadeInUp" data-wow-delay="0.1s">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-magic"></i>
+                            </div>
+                            <h3 class="feature-title">Easy to Use</h3>
+                            <p class="feature-text">Our intuitive interface makes creating your resume quick and effortless, even for beginners.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 animate__animated animate__fadeInUp" data-wow-delay="0.2s">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <h3 class="feature-title">PDF Download</h3>
+                            <p class="feature-text">Download your resume as a professional PDF with just one click, ready to share with employers.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 animate__animated animate__fadeInUp" data-wow-delay="0.3s">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <h3 class="feature-title">Cloud Storage</h3>
+                            <p class="feature-text">Save multiple versions of your resume and access them anytime, from any device.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="hidden">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#" id="loginHomeLink">
+                    <i class="fas fa-file-alt me-2"></i>ResumeBuilder Pro
+                </a>
+            </div>
+        </nav>
+
+        <div class="auth-container">
+            <div class="auth-card animate__animated animate__fadeIn">
+                <div class="auth-header">
+                    <h3><i class="fas fa-sign-in-alt me-2"></i>Login to Your Account</h3>
+                </div>
+                <div class="auth-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                            <div class="invalid-feedback">Please provide a valid email.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                            <div class="invalid-feedback">Please provide a password.</div>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-auth">
+                            <i class="fas fa-sign-in-alt me-2"></i> Login
+                        </button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="#" id="registerFromLoginLink" class="auth-link">Register here</a></p>
+                        <p><a href="#" class="auth-link">Forgot password?</a></p>
+                    </div>
+                    <div id="loginError" class="alert alert-danger mt-3 hidden"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="registerPage" class="hidden">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#" id="registerHomeLink">
+                    <i class="fas fa-file-alt me-2"></i>ResumeBuilder Pro
+                </a>
+            </div>
+        </nav>
+
+        <div class="auth-container">
+            <div class="auth-card animate__animated animate__fadeIn">
+                <div class="auth-header">
+                    <h3><i class="fas fa-user-plus me-2"></i>Create an Account</h3>
+                </div>
+                <div class="auth-body">
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label for="regFullName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="regFullName" required>
+                            <div class="invalid-feedback">Please provide your full name.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regEmail" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="regEmail" required>
+                            <div class="invalid-feedback">Please provide a valid email.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="regPassword" required minlength="6">
+                            <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regConfirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" id="regConfirmPassword" required>
+                            <div class="invalid-feedback">Passwords must match.</div>
+                        </div>
+                        <button type="submit" class="btn btn-auth">
+                            <i class="fas fa-user-plus me-2"></i> Register
+                        </button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#" id="loginFromRegisterLink" class="auth-link">Login here</a></p>
+                    </div>
+                    <div id="registerError" class="alert alert-danger mt-3 hidden"></div>
+                    <div id="registerSuccess" class="alert alert-success mt-3 hidden">
+                        <i class="fas fa-check-circle me-2"></i> Registration successful! You can now login.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resume Builder Page -->
+    <div id="resumeBuilderPage" class="hidden">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#" id="builderHomeLink">
+                    <i class="fas fa-file-alt me-2"></i>ResumeBuilder Pro
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="builderHomeBtn">
+                                <i class="fas fa-home me-1"></i> Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt me-1"></i> Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="resume-builder-container">
+            <div class="container-fluid">
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-5">
+                        <div class="form-card">
+                            <div class="form-card-header">
+                                <h4><i class="fas fa-edit me-2"></i>Resume Form</h4>
+                            </div>
+                            <div class="form-card-body">
+                                <ul class="nav nav-tabs form-tabs" id="resumeTabs" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="personal-tab" data-bs-toggle="tab" data-bs-target="#personal" type="button">
+                                            <i class="fas fa-user me-1"></i> Personal
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="education-tab" data-bs-toggle="tab" data-bs-target="#education" type="button">
+                                            <i class="fas fa-graduation-cap me-1"></i> Education
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="experience-tab" data-bs-toggle="tab" data-bs-target="#experience" type="button">
+                                            <i class="fas fa-briefcase me-1"></i> Experience
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="skills-tab" data-bs-toggle="tab" data-bs-target="#skills" type="button">
+                                            <i class="fas fa-code me-1"></i> Skills
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="projects-tab" data-bs-toggle="tab" data-bs-target="#projects" type="button">
+                                            <i class="fas fa-project-diagram me-1"></i> Projects
+                                        </button>
+                                    </li>
+                                </ul>
+                                <div class="tab-content p-3" id="resumeTabContent">
+                                    <div class="tab-pane fade show active" id="personal" role="tabpanel">
+                                        <form id="personalForm">
+                                            <div class="mb-3">
+                                                <label class="form-label">Full Name</label>
+                                                <input type="text" class="form-control" id="fullName">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Profession</label>
+                                                <input type="text" class="form-control" id="profession">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Email</label>
+                                                <input type="email" class="form-control" id="resumeEmail">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Phone</label>
+                                                <input type="tel" class="form-control" id="phone">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Address</label>
+                                                <textarea class="form-control" id="address" rows="2"></textarea>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">LinkedIn</label>
+                                                <input type="url" class="form-control" id="linkedin">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">GitHub</label>
+                                                <input type="url" class="form-control" id="github">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Summary</label>
+                                                <textarea class="form-control" id="summary" rows="3"></textarea>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="tab-pane fade" id="education" role="tabpanel">
+                                        <div id="educationList"></div>
+                                        <button class="btn btn-primary mt-2" id="addEducation">
+                                            <i class="fas fa-plus me-1"></i> Add Education
+                                        </button>
+                                    </div>
+                                    <div class="tab-pane fade" id="experience" role="tabpanel">
+                                        <div id="experienceList"></div>
+                                        <button class="btn btn-primary mt-2" id="addExperience">
+                                            <i class="fas fa-plus me-1"></i> Add Experience
+                                        </button>
+                                    </div>
+                                    <div class="tab-pane fade" id="skills" role="tabpanel">
+                                        <div id="skillsList"></div>
+                                        <button class="btn btn-primary mt-2" id="addSkill">
+                                            <i class="fas fa-plus me-1"></i> Add Skill
+                                        </button>
+                                    </div>
+                                    <div class="tab-pane fade" id="projects" role="tabpanel">
+                                        <div id="projectsList"></div>
+                                        <button class="btn btn-primary mt-2" id="addProject">
+                                            <i class="fas fa-plus me-1"></i> Add Project
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-card">
+                            <div class="form-card-body">
+                                <button class="btn btn-primary action-btn" id="generateResume">
+                                    <i class="fas fa-sync-alt me-2"></i> Generate Resume
+                                </button>
+                                <button class="btn btn-secondary action-btn" id="saveResume">
+                                    <i class="fas fa-save me-2"></i> Save Resume
+                                </button>
+                                <button class="btn btn-info action-btn" id="loadResume">
+                                    <i class="fas fa-folder-open me-2"></i> Load Previous Resume
+                                </button>
+                                <button class="btn btn-warning action-btn" id="newResume">
+                                    <i class="fas fa-file me-2"></i> Create New Resume
+                                </button>
+                                <button class="btn btn-success action-btn" id="downloadPdf">
+                                    <i class="fas fa-file-pdf me-2"></i> Download as PDF
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-8 col-md-7">
+                        <div class="resume-preview-card">
+                            <div class="resume-preview-header">
+                                <h4><i class="fas fa-eye me-2"></i>Resume Preview</h4>
+                            </div>
+                            <div class="card-body p-0">
+                                <div id="resumePreview" class="resume-template">
+                                    <!-- Resume content will be generated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education Modal -->
+        <div class="modal fade" id="educationModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content rounded-lg">
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="fas fa-graduation-cap me-2"></i>Add Education</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="educationForm">
+                            <input type="hidden" id="educationId">
+                            <div class="mb-3">
+                                <label class="form-label">Degree</label>
+                                <input type="text" class="form-control" id="degree" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Institution</label>
+                                <input type="text" class="form-control" id="institution" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Year</label>
+                                <input type="text" class="form-control" id="educationYear" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control" id="educationDescription" rows="3"></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" id="saveEducation">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experience Modal -->
+        <div class="modal fade" id="experienceModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content rounded-lg">
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="fas fa-briefcase me-2"></i>Add Experience</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="experienceForm">
+                            <input type="hidden" id="experienceId">
+                            <div class="mb-3">
+                                <label class="form-label">Job Title</label>
+                                <input type="text" class="form-control" id="jobTitle" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Company</label>
+                                <input type="text" class="form-control" id="company" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Duration</label>
+                                <input type="text" class="form-control" id="duration" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control" id="experienceDescription" rows="3"></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" id="saveExperience">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skill Modal -->
+        <div class="modal fade" id="skillModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content rounded-lg">
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="fas fa-code me-2"></i>Add Skill</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="skillForm">
+                            <input type="hidden" id="skillId">
+                            <div class="mb-3">
+                                <label class="form-label">Skill Name</label>
+                                <input type="text" class="form-control" id="skillName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Proficiency (1-10)</label>
+                                <input type="number" class="form-control" id="proficiency" min="1" max="10" required>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" id="saveSkill">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Modal -->
+        <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content rounded-lg">
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="fas fa-project-diagram me-2"></i>Add Project</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="projectForm">
+                            <input type="hidden" id="projectId">
+                            <div class="mb-3">
+                                <label class="form-label">Project Name</label>
+                                <input type="text" class="form-control" id="projectName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Technologies</label>
+                                <input type="text" class="form-control" id="technologies" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control" id="projectDescription" rows="3"></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" id="saveProject">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let resumes = JSON.parse(localStorage.getItem('resumes')) || {};
+        let educationData = [];
+        let experienceData = [];
+        let skillsData = [];
+        let projectsData = [];
+
+        // DOM Elements
+        const homePage = document.getElementById('homePage');
+        const loginPage = document.getElementById('loginPage');
+        const registerPage = document.getElementById('registerPage');
+        const resumeBuilderPage = document.getElementById('resumeBuilderPage');
+
+        // Navigation links
+        document.getElementById('loginLink').addEventListener('click', showLoginPage);
+        document.getElementById('registerLink').addEventListener('click', showRegisterPage);
+        document.getElementById('getStartedBtn').addEventListener('click', showRegisterPage);
+        document.getElementById('loginFromRegisterLink').addEventListener('click', showLoginPage);
+        document.getElementById('registerFromLoginLink').addEventListener('click', showRegisterPage);
+        document.getElementById('loginHomeLink').addEventListener('click', showHomePage);
+        document.getElementById('registerHomeLink').addEventListener('click', showHomePage);
+        document.getElementById('builderHomeLink').addEventListener('click', showHomePage);
+        document.getElementById('builderHomeBtn').addEventListener('click', showHomePage);
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+
+        // Check if user is already logged in
+        document.addEventListener('DOMContentLoaded', () => {
+            const loggedInUser = localStorage.getItem('currentUser');
+            if (loggedInUser) {
+                currentUser = JSON.parse(loggedInUser);
+                showResumeBuilderPage();
+            } else {
+                showHomePage();
+            }
+        });
+
+        // Page navigation functions
+        function showHomePage() {
+            homePage.classList.remove('hidden');
+            loginPage.classList.add('hidden');
+            registerPage.classList.add('hidden');
+            resumeBuilderPage.classList.add('hidden');
+        }
+
+        function showLoginPage() {
+            homePage.classList.add('hidden');
+            loginPage.classList.remove('hidden');
+            registerPage.classList.add('hidden');
+            resumeBuilderPage.classList.add('hidden');
+            document.getElementById('loginError').classList.add('hidden');
+        }
+
+        function showRegisterPage() {
+            homePage.classList.add('hidden');
+            loginPage.classList.add('hidden');
+            registerPage.classList.remove('hidden');
+            resumeBuilderPage.classList.add('hidden');
+            document.getElementById('registerError').classList.add('hidden');
+            document.getElementById('registerSuccess').classList.add('hidden');
+        }
+
+        function showResumeBuilderPage() {
+            homePage.classList.add('hidden');
+            loginPage.classList.add('hidden');
+            registerPage.classList.add('hidden');
+            resumeBuilderPage.classList.remove('hidden');
+            initializeResumeBuilder();
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            showHomePage();
+        }
+
+        // Login Form
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Validate form
+            let isValid = true;
+            if (!email) {
+                document.getElementById('loginEmail').classList.add('is-invalid');
+                isValid = false;
+            } else {
+                document.getElementById('loginEmail').classList.remove('is-invalid');
+            }
+            
+            if (!password) {
+                document.getElementById('loginPassword').classList.add('is-invalid');
+                isValid = false;
+            } else {
+                document.getElementById('loginPassword').classList.remove('is-invalid');
+            }
+            
+            if (!isValid) return;
+            
+            // Check user credentials
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                showResumeBuilderPage();
+            } else {
+                const errorElement = document.getElementById('loginError');
+                errorElement.textContent = 'Invalid email or password';
+                errorElement.classList.remove('hidden');
+            }
+        });
+
+        // Register Form
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('regFullName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            
+            // Validate form
+            let isValid = true;
+            if (!fullName) {
+                document.getElementById('regFullName').classList.add('is-invalid');
+                isValid = false;
+            } else {
+                document.getElementById('regFullName').classList.remove('is-invalid');
+            }
+            
+            if (!email) {
+                document.getElementById('regEmail').classList.add('is-invalid');
+                isValid = false;
+            } else {
+                document.getElementById('regEmail').classList.remove('is-invalid');
+            }
+            
+            if (!password || password.length < 6) {
+                document.getElementById('regPassword').classList.add('is-invalid');
+                isValid = false;
+            } else {
+                document.getElementById('regPassword').classList.remove('is-invalid');
+            }
+            
+            if (!confirmPassword || password !== confirmPassword) {
+                document.getElementById('regConfirmPassword').classList.add('is-invalid');
+                isValid = false;
+            } else {
+                document.getElementById('regConfirmPassword').classList.remove('is-invalid');
+            }
+            
+            if (!isValid) return;
+            
+            // Check if user already exists
+            const userExists = users.some(u => u.email === email);
+            
+            if (userExists) {
+                const errorElement = document.getElementById('registerError');
+                errorElement.textContent = 'Email already registered';
+                errorElement.classList.remove('hidden');
+            } else {
+                // Add new user
+                const newUser = { fullName, email, password };
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Show success message
+                document.getElementById('registerSuccess').classList.remove('hidden');
+                document.getElementById('registerError').classList.add('hidden');
+                
+                // Clear form
+                document.getElementById('registerForm').reset();
+            }
+        });
+
+        // Resume Builder Functions
+        function initializeResumeBuilder() {
+            // Load saved resume if exists
+            if (currentUser && resumes[currentUser.email]) {
+                loadResumeData(resumes[currentUser.email]);
+            } else {
+                // Initialize with empty data
+                educationData = [];
+                experienceData = [];
+                skillsData = [];
+                projectsData = [];
+                
+                // Clear preview
+                document.getElementById('resumePreview').innerHTML = '';
+            }
+            
+            // Set up event listeners
+            setupResumeBuilderEvents();
+        }
+
+        function setupResumeBuilderEvents() {
+            // Generate Resume button
+            document.getElementById('generateResume').addEventListener('click', generateResume);
+            
+            // Save Resume button
+            document.getElementById('saveResume').addEventListener('click', saveResume);
+            
+            // Load Resume button
+            document.getElementById('loadResume').addEventListener('click', () => {
+                if (currentUser && resumes[currentUser.email]) {
+                    loadResumeData(resumes[currentUser.email]);
+                    generateResume();
+                    alert('Resume loaded successfully!');
+                } else {
+                    alert('No saved resume found!');
+                }
+            });
+            
+            // New Resume button
+            document.getElementById('newResume').addEventListener('click', () => {
+                if (confirm('Are you sure you want to create a new resume? All unsaved changes will be lost.')) {
+                    // Clear all form fields
+                    document.getElementById('personalForm').reset();
+                    educationData = [];
+                    experienceData = [];
+                    skillsData = [];
+                    projectsData = [];
+                    
+                    // Update UI
+                    document.getElementById('educationList').innerHTML = '';
+                    document.getElementById('experienceList').innerHTML = '';
+                    document.getElementById('skillsList').innerHTML = '';
+                    document.getElementById('projectsList').innerHTML = '';
+                    document.getElementById('resumePreview').innerHTML = '';
+                }
+            });
+            
+            // Download PDF button
+            document.getElementById('downloadPdf').addEventListener('click', downloadResumeAsPDF);
+            
+            // Education
+            document.getElementById('addEducation').addEventListener('click', () => {
+                document.getElementById('educationId').value = '';
+                document.getElementById('educationForm').reset();
+                const modal = new bootstrap.Modal(document.getElementById('educationModal'));
+                modal.show();
+            });
+            
+            document.getElementById('saveEducation').addEventListener('click', saveEducation);
+            
+            // Experience
+            document.getElementById('addExperience').addEventListener('click', () => {
+                document.getElementById('experienceId').value = '';
+                document.getElementById('experienceForm').reset();
+                const modal = new bootstrap.Modal(document.getElementById('experienceModal'));
+                modal.show();
+            });
+            
+            document.getElementById('saveExperience').addEventListener('click', saveExperience);
+            
+            // Skills
+            document.getElementById('addSkill').addEventListener('click', () => {
+                document.getElementById('skillId').value = '';
+                document.getElementById('skillForm').reset();
+                const modal = new bootstrap.Modal(document.getElementById('skillModal'));
+                modal.show();
+            });
+            
+            document.getElementById('saveSkill').addEventListener('click', saveSkill);
+            
+            // Projects
+            document.getElementById('addProject').addEventListener('click', () => {
+                document.getElementById('projectId').value = '';
+                document.getElementById('projectForm').reset();
+                const modal = new bootstrap.Modal(document.getElementById('projectModal'));
+                modal.show();
+            });
+            
+            document.getElementById('saveProject').addEventListener('click', saveProject);
+        }
+
+        function saveEducation() {
+            const id = document.getElementById('educationId').value;
+            const degree = document.getElementById('degree').value;
+            const institution = document.getElementById('institution').value;
+            const year = document.getElementById('educationYear').value;
+            const description = document.getElementById('educationDescription').value;
+            
+            if (!degree || !institution || !year) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            const education = { degree, institution, year, description };
+            
+            if (id) {
+                // Update existing education
+                educationData[id] = education;
+            } else {
+                // Add new education
+                educationData.push(education);
+            }
+            
+            updateEducationList();
+            const modal = bootstrap.Modal.getInstance(document.getElementById('educationModal'));
+            modal.hide();
+        }
+
+        function updateEducationList() {
+            const educationList = document.getElementById('educationList');
+            educationList.innerHTML = '';
+            
+            educationData.forEach((edu, index) => {
+                const card = document.createElement('div');
+                card.className = 'card mb-2';
+                card.innerHTML = `
+                    <div class="card-body">
+                        <h5>${edu.degree}</h5>
+                        <p class="mb-1"><strong>${edu.institution}</strong></p>
+                        <p class="mb-1">${edu.year}</p>
+                        ${edu.description ? `<p>${edu.description}</p>` : ''}
+                        <button class="btn btn-sm btn-primary edit-education" data-index="${index}">
+                            <i class="fas fa-edit me-1"></i> Edit
+                        </button>
+                        <button class="btn btn-sm btn-danger delete-education" data-index="${index}">
+                            <i class="fas fa-trash me-1"></i> Delete
+                        </button>
+                    </div>
+                `;
+                educationList.appendChild(card);
+            });
+            
+            // Add event listeners to edit and delete buttons
+            document.querySelectorAll('.edit-education').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = e.target.getAttribute('data-index');
+                    editEducation(index);
+                });
+            });
+            
+            document.querySelectorAll('.delete-education').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = e.target.getAttribute('data-index');
+                    deleteEducation(index);
+                });
+            });
+        }
+
+        function editEducation(index) {
+            const edu = educationData[index];
+            document.getElementById('educationId').value = index;
+            document.getElementById('degree').value = edu.degree;
+            document.getElementById('institution').value = edu.institution;
+            document.getElementById('educationYear').value = edu.year;
+            document.getElementById('educationDescription').value = edu.description || '';
+            
+            const modal = new bootstrap.Modal(document.getElementById('educationModal'));
+            modal.show();
+        }
+
+        function deleteEducation(index) {
+            if (confirm('Are you sure you want to delete this education entry?')) {
+                educationData.splice(index, 1);
+                updateEducationList();
+            }
+        }
+
+        function saveExperience() {
+            const id = document.getElementById('experienceId').value;
+            const jobTitle = document.getElementById('jobTitle').value;
+            const company = document.getElementById('company').value;
+            const duration = document.getElementById('duration').value;
+            const description = document.getElementById('experienceDescription').value;
+            
+            if (!jobTitle || !company || !duration) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            const experience = { jobTitle, company, duration, description };
+            
+            if (id) {
+                // Update existing experience
+                experienceData[id] = experience;
+            } else {
+                // Add new experience
+                experienceData.push(experience);
+            }
+            
+            updateExperienceList();
+            const modal = bootstrap.Modal.getInstance(document.getElementById('experienceModal'));
+            modal.hide();
+        }
+
+        function updateExperienceList() {
+            const experienceList = document.getElementById('experienceList');
+            experienceList.innerHTML = '';
+            
+            experienceData.forEach((exp, index) => {
+                const card = document.createElement('div');
+                card.className = 'card mb-2';
+                card.innerHTML = `
+                    <div class="card-body">
+                        <h5>${exp.jobTitle}</h5>
+                        <p class="mb-1"><strong>${exp.company}</strong></p>
+                        <p class="mb-1">${exp.duration}</p>
+                        ${exp.description ? `<p>${exp.description}</p>` : ''}
+                        <button class="btn btn-sm btn-primary edit-experience" data-index="${index}">
+                            <i class="fas fa-edit me-1"></i> Edit
+                        </button>
+                        <button class="btn btn-sm btn-danger delete-experience" data-index="${index}">
+                            <i class="fas fa-trash me-1"></i> Delete
+                        </button>
+                    </div>
+                `;
+                experienceList.appendChild(card);
+            });
+            
+            // Add event listeners to edit and delete buttons
+            document.querySelectorAll('.edit-experience').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = e.target.getAttribute('data-index');
+                    editExperience(index);
+                });
+            });
+            
+            document.querySelectorAll('.delete-experience').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = e.target.getAttribute('data-index');
+                    deleteExperience(index);
+                });
+            });
+        }
+
+        function editExperience(index) {
+            const exp = experienceData[index];
+            document.getElementById('experienceId').value = index;
+            document.getElementById('jobTitle').value = exp.jobTitle;
+            document.getElementById('company').value = exp.company;
+            document.getElementById('duration').value = exp.duration;
+            document.getElementById('experienceDescription').value = exp.description || '';
+            
+            const modal = new bootstrap.Modal(document.getElementById('experienceModal'));
+            modal.show();
+        }
+
+        function deleteExperience(index) {
+            if (confirm('Are you sure you want to delete this experience entry?')) {
+                experienceData.splice(index, 1);
+                updateExperienceList();
+            }
+        }
+
+        function saveSkill() {
+            const id = document.getElementById('skillId').value;
+            const name = document.getElementById('skillName').value;
+            const proficiency = document.getElementById('proficiency').value;
+            
+            if (!name || !proficiency) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            const skill = { name, proficiency };
+            
+            if (id) {
+                // Update existing skill
+                skillsData[id] = skill;
+            } else {
+                // Add new skill
+                skillsData.push(skill);
+            }
+            
+            updateSkillsList();
+            const modal = bootstrap.Modal.getInstance(document.getElementById('skillModal'));
+            modal.hide();
+        }
+
+        function updateSkillsList() {
+            const skillsList = document.getElementById('skillsList');
+            skillsList.innerHTML = '';
+            
+            skillsData.forEach((skill, index) => {
+                const card = document.createElement('div');
+                card.className = 'card mb-2';
+                card.innerHTML = `
+                    <div class="card-body">
+                        <div class="skill-item">
+                            <div class="skill-name">${skill.name}</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: ${skill.proficiency * 10}%"></div>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-primary edit-skill mt-2" data-index="${index}">
+                            <i class="fas fa-edit me-1"></i> Edit
+                        </button>
+                        <button class="btn btn-sm btn-danger delete-skill mt-2" data-index="${index}">
+                            <i class="fas fa-trash me-1"></i> Delete
+                        </button>
+                    </div>
+                `;
+                skillsList.appendChild(card);
+            });
+            
+            // Add event listeners to edit and delete buttons
+            document.querySelectorAll('.edit-skill').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = e.target.getAttribute('data-index');
+                    editSkill(index);
+                });
+            });
+            
+            document.querySelectorAll('.delete-skill').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = e.target.getAttribute('data-index');
+                    deleteSkill(index);
+                });
+            });
+        }
+
+        function editSkill(index) {
+            const skill = skillsData[index];
+            document.getElementById('skillId').value = index;
+            document.getElementById('skillName').value = skill.name;
+            document.getElementById('proficiency').value = skill.proficiency;
+            
+            const modal = new bootstrap.Modal(document.getElementById('skillModal'));
+            modal.show();
+        }
+
+        function deleteSkill(index) {
+            if (confirm('Are you sure you want to delete this skill?')) {
+                skillsData.splice(index, 1);
+                updateSkillsList();
+            }
+        }
+
+        function saveProject() {
+            const id = document.getElementById('projectId').value;
+            const name = document.getElementById('projectName').value;
+            const technologies = document.getElementById('technologies').value;
+            const description = document.getElementById('projectDescription').value;
+            
+            if (!name || !technologies) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            const project = { name, technologies, description };
+            
+            if (id) {
+                projectsData[id] = project;
+            } else {
+                projectsData.push(project);
+            }
+            
+            updateProjectsList();
+            const modal = bootstrap.Modal.getInstance(document.getElementById('projectModal'));
+            modal.hide();
+        }
+
+        function updateProjectsList() {
+            const projectsList = document.getElementById('projectsList');
+            projectsList.innerHTML = '';
+            
+            projectsData.forEach((project, index) => {
+                const card = document.createElement('div');
+                card.className = 'card mb-2';
+                card.innerHTML = `
+                    <div class="card-body">
+                        <h5>${project.name}</h5>
+                        <p class="mb-1"><strong>Technologies:</strong> ${project.technologies}</p>
+                        ${project.description ? `<p>${project.description}</p>` : ''}
+                        <button class="btn btn-sm btn-primary edit-project" data-index="${index}">
+                            <i class="fas fa-edit me-1"></i> Edit
+                        </button>
+                        <button class="btn btn-sm btn-danger delete-project" data-index="${index}">
+                            <i class="fas fa-trash me-1"></i> Delete
+                        </button>
+                    </div>
+                `;
+                projectsList.appendChild(card);
+            });
+            
+            document.querySelectorAll('.edit-project').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = e.target.getAttribute('data-index');
+                    editProject(index);
+                });
+            });
+            
+            document.querySelectorAll('.delete-project').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = e.target.getAttribute('data-index');
+                    deleteProject(index);
+                });
+            });
+        }
+
+        function editProject(index) {
+            const project = projectsData[index];
+            document.getElementById('projectId').value = index;
+            document.getElementById('projectName').value = project.name;
+            document.getElementById('technologies').value = project.technologies;
+            document.getElementById('projectDescription').value = project.description || '';
+            
+            const modal = new bootstrap.Modal(document.getElementById('projectModal'));
+            modal.show();
+        }
+
+        function deleteProject(index) {
+            if (confirm('Are you sure you want to delete this project?')) {
+                projectsData.splice(index, 1);
+                updateProjectsList();
+            }
+        }
+
+        function generateResume() {
+            const personalData = {
+                fullName: document.getElementById('fullName').value,
+                profession: document.getElementById('profession').value,
+                email: document.getElementById('resumeEmail').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                linkedin: document.getElementById('linkedin').value,
+                github: document.getElementById('github').value,
+                summary: document.getElementById('summary').value
+            };
+            
+            const resumePreview = document.getElementById('resumePreview');
+            resumePreview.innerHTML = '';
+            
+            let resumeHTML = `
+                <div class="resume-header">
+                    <h1>${personalData.fullName || 'Your Name'}</h1>
+                    <h2>${personalData.profession || 'Your Profession'}</h2>
+                    <div class="contact-info">
+                        ${personalData.email ? `<p><i class="fas fa-envelope"></i> ${personalData.email}</p>` : ''}
+                        ${personalData.phone ? `<p><i class="fas fa-phone"></i> ${personalData.phone}</p>` : ''}
+                        ${personalData.address ? `<p><i class="fas fa-map-marker-alt"></i> ${personalData.address}</p>` : ''}
+                        ${personalData.linkedin ? `<p><i class="fab fa-linkedin"></i> ${personalData.linkedin}</p>` : ''}
+                        ${personalData.github ? `<p><i class="fab fa-github"></i> ${personalData.github}</p>` : ''}
+                    </div>
+                </div>
+            `;
+            
+            if (personalData.summary) {
+                resumeHTML += `
+                    <div class="resume-section">
+                        <h2 class="section-title">SUMMARY</h2>
+                        <p>${personalData.summary}</p>
+                    </div>
+                `;
+            }
+            
+            if (educationData.length > 0) {
+                resumeHTML += `
+                    <div class="resume-section">
+                        <h2 class="section-title">EDUCATION</h2>
+                `;
+                
+                educationData.forEach(edu => {
+                    resumeHTML += `
+                        <div class="education-item">
+                            <h3>${edu.degree || ''}</h3>
+                            <p class="mb-1"><strong>${edu.institution || ''}</strong></p>
+                            <p class="mb-1">${edu.year || ''}</p>
+                            ${edu.description ? `<p>${edu.description}</p>` : ''}
+                        </div>
+                    `;
+                });
+                
+                resumeHTML += `</div>`;
+            }
+            
+            if (experienceData.length > 0) {
+                resumeHTML += `
+                    <div class="resume-section">
+                        <h2 class="section-title">EXPERIENCE</h2>
+                `;
+                
+                experienceData.forEach(exp => {
+                    resumeHTML += `
+                        <div class="experience-item">
+                            <h3>${exp.jobTitle || ''}</h3>
+                            <p class="mb-1"><strong>${exp.company || ''}</strong></p>
+                            <p class="mb-1">${exp.duration || ''}</p>
+                            ${exp.description ? `<p>${exp.description}</p>` : ''}
+                        </div>
+                    `;
+                });
+                
+                resumeHTML += `</div>`;
+            }
+            
+            if (skillsData.length > 0) {
+                resumeHTML += `
+                    <div class="resume-section">
+                        <h2 class="section-title">SKILLS</h2>
+                        <div class="skills-container">
+                `;
+                
+                skillsData.forEach(skill => {
+                    resumeHTML += `
+                        <div class="skill-item">
+                            <div class="skill-name">${skill.name || ''}</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: ${skill.proficiency * 10 || 0}%"></div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                resumeHTML += `
+                        </div>
+                    </div>
+                `;
+            }
+            
+            if (projectsData.length > 0) {
+                resumeHTML += `
+                    <div class="resume-section">
+                        <h2 class="section-title">PROJECTS</h2>
+                `;
+                
+                projectsData.forEach(project => {
+                    resumeHTML += `
+                        <div class="project-item">
+                            <h3>${project.name || ''}</h3>
+                            <p class="mb-1"><strong>Technologies:</strong> ${project.technologies || ''}</p>
+                            ${project.description ? `<p>${project.description}</p>` : ''}
+                        </div>
+                    `;
+                });
+                
+                resumeHTML += `</div>`;
+            }
+            
+            resumePreview.innerHTML = resumeHTML;
+        }
+
+        function saveResume() {
+            if (!currentUser) return;
+            
+            const personalData = {
+                fullName: document.getElementById('fullName').value,
+                profession: document.getElementById('profession').value,
+                email: document.getElementById('resumeEmail').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                linkedin: document.getElementById('linkedin').value,
+                github: document.getElementById('github').value,
+                summary: document.getElementById('summary').value
+            };
+            
+            const resumeData = {
+                personal: personalData,
+                education: educationData,
+                experience: experienceData,
+                skills: skillsData,
+                projects: projectsData
+            };
+            
+            resumes[currentUser.email] = resumeData;
+            localStorage.setItem('resumes', JSON.stringify(resumes));
+            
+            alert('Resume saved successfully!');
+        }
+
+        function loadResumeData(resumeData) {
+            if (resumeData.personal) {
+                document.getElementById('fullName').value = resumeData.personal.fullName || '';
+                document.getElementById('profession').value = resumeData.personal.profession || '';
+                document.getElementById('resumeEmail').value = resumeData.personal.email || '';
+                document.getElementById('phone').value = resumeData.personal.phone || '';
+                document.getElementById('address').value = resumeData.personal.address || '';
+                document.getElementById('linkedin').value = resumeData.personal.linkedin || '';
+                document.getElementById('github').value = resumeData.personal.github || '';
+                document.getElementById('summary').value = resumeData.personal.summary || '';
+            }
+            
+            educationData = resumeData.education || [];
+            updateEducationList();
+            
+            experienceData = resumeData.experience || [];
+            updateExperienceList();
+            
+            skillsData = resumeData.skills || [];
+            updateSkillsList();
+            
+            projectsData = resumeData.projects || [];
+            updateProjectsList();
+        }
+
+        function downloadResumeAsPDF() {
+            const { jsPDF } = window.jspdf;
+            const resumeElement = document.getElementById('resumePreview');
+            
+            html2canvas(resumeElement).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const imgWidth = 210; 
+                const pageHeight = 295; 
+                const imgHeight = canvas.height * imgWidth / canvas.width;
+                let heightLeft = imgHeight;
+                let position = 0;
+                
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+                
+           
+                while (heightLeft >= 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+                
+               
+                pdf.save('resume.pdf');
+            });
+        }
+    </script>
+</body>
+</html>
